@@ -53,8 +53,8 @@
         width: 1080,
         height: 1350,
         fps: 30,
-        fit_mode: "blur_pad",
-        subtitle_bottom_margin: 105,
+        fit_mode: "crop_top",
+        subtitle_bottom_margin: 85,
         subtitle_max_width: 900,
         subtitle_font_fr: 42,
         subtitle_font_pt: 34,
@@ -68,11 +68,12 @@
         width: 1080,
         height: 1080,
         fps: 30,
-        fit_mode: "blur_pad",
-        subtitle_bottom_margin: 70,
-        subtitle_max_width: 860,
-        subtitle_font_fr: 38,
-        subtitle_font_pt: 31,
+        fit_mode: "crop_top",
+        crop_y_bias: 0.24,
+        subtitle_bottom_margin: 26,
+        subtitle_max_width: 940,
+        subtitle_font_fr: 33,
+        subtitle_font_pt: 27,
         outro_safe_top: 60,
         outro_safe_bottom: 60,
         outro_logo_max_w: 290,
@@ -103,7 +104,7 @@
     brand: structuredClone(DEFAULT_BRAND),
     projectName: "natal",
     presetKey: "stories_9x16",
-    fitMode: "cover",
+    fitMode: "crop_top",
     subtitleMode: "bilingual",
     showAccentBar: true,
     showCornerHandle: false,
@@ -639,7 +640,14 @@
     const sw = v.videoWidth;
     const sh = v.videoHeight;
 
-    if (state.fitMode === "cover") {
+    if (state.fitMode === "crop_top") {
+      const scale = Math.max(W / sw, H / sh);
+      const dw = sw * scale;
+      const dh = sh * scale;
+      const biasY = Number(preset.crop_y_bias ?? 0);
+      const dy = -Math.max(0, dh - H) * biasY;
+      targetCtx.drawImage(v, (W - dw) / 2, dy, dw, dh);
+    } else if (state.fitMode === "cover") {
       const scale = Math.max(W / sw, H / sh);
       const dw = sw * scale;
       const dh = sh * scale;

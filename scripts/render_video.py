@@ -88,6 +88,7 @@ def fit_frame(
     target_w: int,
     target_h: int,
     fit_mode: str = "cover",
+    crop_y_bias: float = 0.0,
 ) -> np.ndarray:
     """Fit a video frame into (target_w, target_h) RGB uint8 using the chosen mode."""
     sh, sw = frame_bgr.shape[:2]
@@ -112,7 +113,7 @@ def fit_frame(
         nw, nh = int(round(sw * scale)), int(round(sh * scale))
         resized = cv2.resize(frame_bgr, (nw, nh), interpolation=cv2.INTER_CUBIC)
         x0 = max(0, (nw - target_w) // 2)
-        y0 = 0
+        y0 = max(0, int(round((nh - target_h) * crop_y_bias)))
         cropped = resized[y0 : y0 + target_h, x0 : x0 + target_w]
         return cv2.cvtColor(cropped, cv2.COLOR_BGR2RGB)
 
@@ -191,6 +192,7 @@ def render_preset(
     height = int(preset["height"])
     fps = int(preset.get("fps", 30))
     fit_mode = preset.get("fit_mode", "cover")
+    crop_y_bias = float(preset.get("crop_y_bias", 0.0))
     sub_mode = mode_override or project_cfg.get("subtitle_mode") or brand["subtitles"].get("mode", "bilingual")
 
     input_video = resolve_path(project_cfg["input_video"])
@@ -314,7 +316,7 @@ def render_preset(
         stderr_file.close()
         raise RuntimeError(f"Failed to read first frame from {input_video}")
 
-    last_rgb = fit_frame(last_bgr, width, height, fit_mode)
+    last_rgb = fit_frame(last_bgr, width, height, fit_mode, crop_y_bias)
     last_src_t = 0.0
 
     # 1. Main video frames + burned-in subtitles
@@ -328,7 +330,7 @@ def render_preset(
             cur_src_idx += 1
             last_src_t = cur_src_idx / src_fps
             last_bgr = bgr
-            last_rgb = fit_frame(last_bgr, width, height, fit_mode)
+            last_rgb = fit_frame(last_bgr, width, height, fit_mode, crop_y_bias)
 
         frame_rgb = last_rgb
 
