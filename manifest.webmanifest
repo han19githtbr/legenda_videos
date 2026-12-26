@@ -1,0 +1,64 @@
+{
+  "id": "/",
+  "name": "Francês com 3 Nativos — Studio de Legendagem",
+  "short_name": "F3N Studio",
+  "description": "Assista e baixe os vídeos prontos para Instagram e Facebook ou legende novos vídeos bilíngues (FR + PT) com tela final animada direto no navegador.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#F6F3EC",
+  "theme_color": "#083656",
+  "categories": ["education", "photo", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Vídeos Prontos",
+      "short_name": "Downloads",
+      "description": "Abrir vídeos prontos e legendas .SRT para download",
+      "url": "./?tab=downloads",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Legendar Novo Vídeo",
+      "short_name": "Studio",
+      "description": "Abrir o Studio para legendar um vídeo no navegador",
+      "url": "./?tab=studio",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

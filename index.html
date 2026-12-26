@@ -2,10 +2,26 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Francês com 3 Nativos — Studio de Legendagem &amp; Downloads</title>
   <meta name="description" content="Assista e baixe os vídeos prontos para Instagram e Facebook ou legende novos vídeos com a logo e a tela final animada de @frances_com_tres_nativos direto no navegador.">
-  <link rel="icon" type="image/png" href="assets/logo_clean.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#083656" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#071522" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="F3N Studio">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,65 +31,126 @@
     <span class="red"></span>
   </div>
 
+  <!-- Offline status strip -->
+  <div id="offline-banner" class="offline-banner" role="status" aria-live="polite" hidden>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="2" y1="2" x2="22" y2="22"/>
+      <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
+      <path d="M2 8.82a15 15 0 0 1 4.17-2.65"/>
+      <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/>
+      <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/>
+      <path d="M5 13a10 10 0 0 1 5.24-2.76"/>
+      <line x1="12" y1="20" x2="12.01" y2="20"/>
+    </svg>
+    <span>Modo offline: o <strong>Studio</strong> continua funcionando localmente no seu dispositivo.</span>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand-lockup">
-        <img src="assets/logo_clean.png" alt="Logo Francês com 3 Nativos" class="header-logo" width="48" height="52">
-        <div>
-          <h1 class="brand-title">Francês com 3 Nativos</h1>
-          <p class="brand-subtitle">Studio de Legendagem &amp; Padronização · <span>@frances_com_tres_nativos</span></p>
+      <a class="brand-lockup" href="./" aria-label="Início — Francês com 3 Nativos">
+        <div class="logo-frame">
+          <img src="assets/logo_clean.png" alt="Logo Francês com 3 Nativos" class="header-logo" width="44" height="48">
         </div>
-      </div>
-      <a class="ig-link-badge" href="https://www.instagram.com/frances_com_tres_nativos/" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-          <defs>
-            <linearGradient id="igHeaderGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#FFD655"/>
-              <stop offset="35%" stop-color="#F77737"/>
-              <stop offset="65%" stop-color="#E1306C"/>
-              <stop offset="100%" stop-color="#5851DB"/>
-            </linearGradient>
-          </defs>
-          <rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="url(#igHeaderGrad)"/>
-          <rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/>
-          <circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/>
-          <circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/>
-        </svg>
-        <span>Seguir no Instagram</span>
+        <div class="brand-copy">
+          <h1 class="brand-title">Francês com 3 Nativos</h1>
+          <p class="brand-subtitle">Studio de Legendagem <span>· @frances_com_tres_nativos</span></p>
+        </div>
       </a>
+
+      <div class="header-actions">
+        <button type="button" id="btn-install-app" class="install-btn" hidden aria-label="Instalar aplicativo">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"/>
+            <path d="m7 10 5 5 5-5"/>
+            <path d="M5 21h14"/>
+          </svg>
+          <span class="install-label">Instalar App</span>
+        </button>
+
+        <a class="ig-link-badge" href="https://www.instagram.com/frances_com_tres_nativos/" target="_blank" rel="noopener noreferrer" aria-label="Seguir @frances_com_tres_nativos no Instagram">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <defs>
+              <linearGradient id="igHeaderGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFD655"/>
+                <stop offset="35%" stop-color="#F77737"/>
+                <stop offset="65%" stop-color="#E1306C"/>
+                <stop offset="100%" stop-color="#5851DB"/>
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="url(#igHeaderGrad)"/>
+            <rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/>
+            <circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/>
+          </svg>
+          <span class="ig-label-full">Seguir no Instagram</span>
+          <span class="ig-label-short">Instagram</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main class="container main-content">
     <div class="tabs-shell">
-      <div class="tablist" role="tablist" aria-label="Áreas do Studio">
-        <button type="button" role="tab" id="tab-downloads" aria-selected="true" class="tab-btn">
-          Vídeos Prontos &amp; Downloads
-        </button>
-        <button type="button" role="tab" id="tab-studio" aria-selected="false" tabindex="-1" class="tab-btn">
-          Studio — Legendar Novo Vídeo
-        </button>
+      <div class="tablist-wrap">
+        <div class="tablist" role="tablist" aria-label="Áreas do Studio">
+          <button type="button" role="tab" id="tab-downloads" aria-selected="true" class="tab-btn">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span class="tab-label-full">Vídeos Prontos &amp; Downloads</span>
+            <span class="tab-label-short">Vídeos Prontos</span>
+          </button>
+          <button type="button" role="tab" id="tab-studio" aria-selected="false" tabindex="-1" class="tab-btn">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="23 7 16 12 23 17 23 7"/>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+            <span class="tab-label-full">Studio — Legendar Novo Vídeo</span>
+            <span class="tab-label-short">Studio</span>
+          </button>
+        </div>
       </div>
 
       <!-- TAB 1: DOWNLOADS -->
       <section role="tabpanel" id="panel-downloads" aria-labelledby="tab-downloads" tabindex="0">
         <div class="panel-body">
-          <div class="section-intro">
-            <div>
-              <h2>Mensagem de Natal — Pronta para Publicar</h2>
-              <p>Formatos otimizados para <strong>Instagram</strong> e <strong>Facebook</strong> (H.264/AAC, áudio normalizado, legendas bilíngues FR + PT e tela final animada com dedo apontando para <code>@frances_com_tres_nativos</code>).</p>
+          <div class="hero-banner">
+            <div class="hero-content">
+              <div class="hero-eyebrow">
+                <span class="mini-flag" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Coleção de Natal · Pronto para publicar</span>
+              </div>
+              <h2>Mensagem de Natal — Bilíngue (FR + PT)</h2>
+              <p class="hero-desc">
+                Vídeos masterizados para <strong>Instagram</strong> e <strong>Facebook</strong> com áudio normalizado, legendas bilíngues no padrão da marca e tela final animada apontando para <code>@frances_com_tres_nativos</code>.
+              </p>
+              <div class="hero-specs" aria-label="Especificações técnicas">
+                <span class="spec-pill">H.264 / AAC</span>
+                <span class="spec-pill">30 fps · 42,5 s</span>
+                <span class="spec-pill">9:16 e 4:5</span>
+                <span class="spec-pill">-16 LUFS</span>
+              </div>
             </div>
-            <button type="button" id="btn-open-natal-studio" class="btn btn-primary">
-              Editar este vídeo no Studio
-            </button>
+            <div class="hero-cta">
+              <button type="button" id="btn-open-natal-studio" class="btn btn-hero">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h9"/>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                </svg>
+                <span>Editar no Studio</span>
+              </button>
+              <span class="hero-cta-hint">100% no navegador · Sem upload</span>
+            </div>
           </div>
 
           <div class="gallery-grid">
             <article class="media-card">
               <div class="media-card-head">
                 <div>
-                  <h3>Stories &amp; Reels (9:16)</h3>
-                  <p class="muted">1080 × 1920 · 30 fps · 42,5 s · Instagram e Facebook</p>
+                  <h3>Stories &amp; Reels</h3>
+                  <p class="muted">1080 × 1920 · 30 fps · 42,5 s</p>
                 </div>
                 <span class="chip">9:16</span>
               </div>
@@ -83,9 +160,15 @@
                   Seu navegador não suporta reprodução de vídeo.
                 </video>
               </div>
-              <div class="media-card-actions">
+              <div class="media-card-footer">
+                <span class="platform-tags">Instagram &amp; Facebook Stories/Reels</span>
                 <a href="output/natal_stories_9x16.mp4" download="natal_stories_9x16.mp4" class="btn btn-primary btn-block">
-                  Baixar MP4 — Stories / Reels
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span>Baixar MP4 — Stories / Reels</span>
                 </a>
               </div>
             </article>
@@ -93,8 +176,8 @@
             <article class="media-card">
               <div class="media-card-head">
                 <div>
-                  <h3>Feed Vertical (4:5)</h3>
-                  <p class="muted">1080 × 1350 · 30 fps · 42,5 s · Instagram e Facebook</p>
+                  <h3>Feed Vertical</h3>
+                  <p class="muted">1080 × 1350 · 30 fps · 42,5 s</p>
                 </div>
                 <span class="chip chip-red">4:5</span>
               </div>
@@ -104,18 +187,34 @@
                   Seu navegador não suporta reprodução de vídeo.
                 </video>
               </div>
-              <div class="media-card-actions">
-                <a href="output/natal_feed_4x5.mp4" download="natal_feed_4x5.mp4" class="btn btn-primary btn-block">
-                  Baixar MP4 — Feed 4:5
+              <div class="media-card-footer">
+                <span class="platform-tags">Instagram &amp; Facebook Feed</span>
+                <a href="output/natal_feed_4x5.mp4" download="natal_feed_4x5.mp4" class="btn btn-red btn-block">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span>Baixar MP4 — Feed 4:5</span>
                 </a>
               </div>
             </article>
           </div>
 
           <section class="srt-strip" aria-labelledby="srt-heading">
-            <div>
-              <h3 id="srt-heading">Legendas separadas (<code>.srt</code>)</h3>
-              <p class="muted">Use caso queira enviar legendas nativas no Facebook, Instagram ou YouTube.</p>
+            <div class="srt-info">
+              <div class="srt-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="8" y1="13" x2="16" y2="13"/>
+                  <line x1="8" y1="17" x2="13" y2="17"/>
+                </svg>
+              </div>
+              <div>
+                <h3 id="srt-heading">Legendas separadas (<code>.srt</code>)</h3>
+                <p class="muted">Use para enviar legendas nativas no Facebook, Instagram ou YouTube.</p>
+              </div>
             </div>
             <div class="srt-actions">
               <a href="output/natal_bilingue.srt" download="natal_bilingue.srt" class="btn btn-outline">Bilíngue (FR + PT)</a>
@@ -130,7 +229,11 @@
       <section role="tabpanel" id="panel-studio" aria-labelledby="tab-studio" hidden="until-found">
         <div class="panel-body">
           <div class="studio-notice">
-            <strong>100% no navegador:</strong> seu vídeo e logo ficam apenas no seu dispositivo (nenhum upload para servidores). Você pode pré-visualizar em tempo real, exportar o vídeo com áudio + tela final animada ou baixar o JSON para rodar localmente no Python.
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <p><strong>100% privado no navegador:</strong> seu vídeo e logo nunca saem do dispositivo. Pré-visualize em tempo real, exporte com áudio + tela final animada ou baixe o JSON para rodar localmente em Python.</p>
           </div>
 
           <div class="studio-layout">
@@ -143,7 +246,7 @@
                     <p id="preview-meta" class="muted">Stories / Reels · 1080 × 1920</p>
                   </div>
                   <div class="preview-quick-btns">
-                    <button type="button" id="btn-preview-outro" class="btn btn-outline btn-sm">Ver Tela Final</button>
+                    <button type="button" id="btn-preview-outro" class="btn btn-outline btn-sm">Tela Final</button>
                     <button type="button" id="btn-preview-restart" class="btn btn-outline btn-sm">Início</button>
                   </div>
                 </div>
@@ -161,7 +264,12 @@
                 <div class="export-box">
                   <div class="export-row">
                     <button type="button" id="btn-export-video" class="btn btn-red btn-block">
-                      Exportar Vídeo com Legenda e Tela Final
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                      </svg>
+                      <span>Exportar Vídeo com Legenda e Tela Final</span>
                     </button>
                     <button type="button" id="btn-cancel-export" class="btn btn-outline" hidden>Cancelar</button>
                   </div>
@@ -171,7 +279,7 @@
                   <progress id="export-progress" max="100" value="0" hidden></progress>
                   <a id="export-download-link" class="btn btn-primary btn-block" hidden download>Baixar Vídeo Exportado</a>
                   <p class="tiny-note">
-                    No Chrome/Edge o navegador exporta em <strong>MP4</strong> ou <strong>WebM</strong> (tempo real, ~1× a duração do vídeo). Para masterização H.264/AAC em <code>-16 LUFS</code>, baixe o JSON abaixo e use <code>scripts/render_video.py</code>.
+                    No Chrome/Edge o navegador exporta em <strong>MP4</strong> ou <strong>WebM</strong> (tempo real, ~1× a duração). Para masterização H.264/AAC em <code>-16 LUFS</code>, baixe o JSON abaixo e use <code>scripts/render_video.py</code>.
                   </p>
                 </div>
               </div>
@@ -182,7 +290,10 @@
               <!-- Media -->
               <section class="card">
                 <div class="card-head-row">
-                  <h3>1. Vídeo e Logo</h3>
+                  <div class="step-heading">
+                    <span class="step-badge" aria-hidden="true">1</span>
+                    <h3>Vídeo e Logo</h3>
+                  </div>
                   <button type="button" id="btn-load-sample" class="btn btn-outline btn-sm">Carregar exemplo de Natal</button>
                 </div>
                 <div class="form-grid-2">
@@ -194,14 +305,17 @@
                   <div class="field">
                     <label for="input-logo-file">Logo personalizada (opcional)</label>
                     <input type="file" id="input-logo-file" accept="image/*">
-                    <span id="logo-file-info" class="field-hint">Usando <code>image.png</code> padrão da marca.</span>
+                    <span id="logo-file-info" class="field-hint">Usando logo padrão da marca.</span>
                   </div>
                 </div>
               </section>
 
               <!-- Format & Subtitle style -->
               <section class="card">
-                <h3>2. Formato e Legendas</h3>
+                <div class="step-heading">
+                  <span class="step-badge" aria-hidden="true">2</span>
+                  <h3>Formato e Legendas</h3>
+                </div>
                 <div class="form-grid-2">
                   <div class="field">
                     <label for="select-preset">Formato (Instagram / Facebook)</label>
@@ -233,15 +347,15 @@
                   </div>
                 </div>
                 <div class="checkbox-row">
-                  <label class="check-label">
+                  <label class="check-label" for="chk-accent-bar">
                     <input type="checkbox" id="chk-accent-bar" checked>
                     <span>Faixa tricolor francesa no topo da legenda</span>
                   </label>
-                  <label class="check-label">
+                  <label class="check-label" for="chk-corner-handle">
                     <input type="checkbox" id="chk-corner-handle">
                     <span>Selo <code>@</code> discreto no canto durante o vídeo</span>
                   </label>
-                  <label class="check-label">
+                  <label class="check-label" for="chk-audio-boost">
                     <input type="checkbox" id="chk-audio-boost" checked>
                     <span>Realçar volume da voz ao exportar</span>
                   </label>
@@ -250,7 +364,10 @@
 
               <!-- Outro & Brand -->
               <section class="card">
-                <h3>3. Tela Final e Marca</h3>
+                <div class="step-heading">
+                  <span class="step-badge" aria-hidden="true">3</span>
+                  <h3>Tela Final e Marca</h3>
+                </div>
                 <div class="form-grid-2">
                   <div class="field">
                     <label for="input-ig-handle">Página do Instagram (sem @)</label>
@@ -274,13 +391,14 @@
               <!-- Subtitle Segments -->
               <section class="card">
                 <div class="card-head-row">
-                  <h3>4. Roteiro de Legendas (<span id="seg-count">0</span>)</h3>
-                  <div class="inline-actions">
-                    <button type="button" id="btn-add-seg" class="btn btn-primary btn-sm">+ Nova fala</button>
+                  <div class="step-heading">
+                    <span class="step-badge" aria-hidden="true">4</span>
+                    <h3>Roteiro de Legendas (<span id="seg-count">0</span>)</h3>
                   </div>
+                  <button type="button" id="btn-add-seg" class="btn btn-primary btn-sm">+ Nova fala</button>
                 </div>
 
-                <div class="io-toolbar">
+                <div class="io-toolbar" role="toolbar" aria-label="Importar e exportar legendas">
                   <label class="btn btn-outline btn-sm file-btn">
                     Importar .SRT (FR)
                     <input type="file" id="import-srt-fr" accept=".srt,text/plain" hidden>
@@ -308,10 +426,39 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>Francês com 3 Nativos</strong> · Estrutura padronizada para Instagram e Facebook</p>
-      <p class="muted">Também disponível localmente via <code>scripts/render_video.py</code></p>
+      <div class="footer-brand">
+        <span class="mini-flag" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p><strong>Francês com 3 Nativos</strong> · Padronização para Instagram e Facebook</p>
+      </div>
+      <p class="muted">App instalável (PWA) · Também disponível via <code>scripts/render_video.py</code></p>
     </div>
   </footer>
+
+  <!-- Toast notification for PWA install / update feedback -->
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite" hidden>
+    <span id="app-toast-msg"></span>
+    <button type="button" id="app-toast-action" class="btn btn-primary btn-sm" hidden>Atualizar</button>
+    <button type="button" id="app-toast-close" class="toast-close" aria-label="Fechar notificação">×</button>
+  </div>
+
+  <!-- Native modal for iOS Safari install instructions -->
+  <dialog id="ios-install-dialog" class="ios-dialog" aria-labelledby="ios-dialog-title">
+    <div class="ios-dialog-inner">
+      <div class="ios-dialog-head">
+        <h2 id="ios-dialog-title">Instalar no iPhone / iPad</h2>
+        <button type="button" id="ios-dialog-close" class="toast-close" aria-label="Fechar janela">×</button>
+      </div>
+      <p>Adicione o <strong>F3N Studio</strong> à sua Tela de Início para abrir em tela cheia como um app:</p>
+      <ol class="ios-steps">
+        <li>Toque no ícone <strong>Compartilhar</strong> <span class="ios-kbd" aria-hidden="true">↑</span> na barra do Safari.</li>
+        <li>Role as opções e toque em <strong>“Adicionar à Tela de Início”</strong>.</li>
+        <li>Confirme tocando em <strong>“Adicionar”</strong> no canto superior direito.</li>
+      </ol>
+      <form method="dialog">
+        <button type="submit" class="btn btn-primary btn-block">Entendi</button>
+      </form>
+    </div>
+  </dialog>
 
   <!-- Hidden source video used as frame & audio source for Canvas preview/export -->
   <video id="source-video" playsinline crossorigin="anonymous" preload="auto" hidden></video>

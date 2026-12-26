@@ -1680,6 +1680,175 @@
 
     renderSegmentsEditor();
     drawCurrentFrame();
+
+    // Deep link from PWA shortcuts (?tab=studio or ?tab=downloads)
+    const params = new URLSearchParams(window.location.search);
+    const requestedTab = params.get("tab");
+    if (requestedTab === "studio") {
+      selectTab(el.tabs[1]);
+    } else if (requestedTab === "downloads") {
+      selectTab(el.tabs[0]);
+    }
+
+    initPwa();
+  }
+
+  // ---------------------------------------------------------------------------
+  // PWA: Service Worker, Install Prompt, Offline Banner & Update Toast
+  // ---------------------------------------------------------------------------
+  function initPwa() {
+    const installBtn = $("btn-install-app");
+    const offlineBanner = $("offline-banner");
+    const toast = $("app-toast");
+    const toastMsg = $("app-toast-msg");
+    const toastAction = $("app-toast-action");
+    const toastClose = $("app-toast-close");
+    const iosDialog = $("ios-install-dialog");
+    const iosDialogClose = $("ios-dialog-close");
+
+    let toastTimer = null;
+    function showToast(message, { actionLabel = null, onAction = null, duration = 6000 } = {}) {
+      if (!toast || !toastMsg) return;
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+        toastTimer = null;
+      }
+      toastMsg.textContent = message;
+      if (actionLabel && typeof onAction === "function" && toastAction) {
+        toastAction.textContent = actionLabel;
+        toastAction.hidden = false;
+        toastAction.onclick = () => {
+          toast.hidden = true;
+          onAction();
+        };
+      } else if (toastAction) {
+        toastAction.hidden = true;
+        toastAction.onclick = null;
+      }
+      toast.hidden = false;
+      if (duration > 0) {
+        toastTimer = setTimeout(() => {
+          toast.hidden = true;
+        }, duration);
+      }
+    }
+
+    toastClose?.addEventListener("click", () => {
+      if (toast) toast.hidden = true;
+      if (toastTimer) clearTimeout(toastTimer);
+    });
+
+    // Offline / online indicator
+    const syncOnlineStatus = () => {
+      if (!offlineBanner) return;
+      offlineBanner.hidden = navigator.onLine !== false;
+    };
+    window.addEventListener("online", () => {
+      syncOnlineStatus();
+      showToast("Conexão restabelecida.", { duration: 3500 });
+    });
+    window.addEventListener("offline", syncOnlineStatus);
+    syncOnlineStatus();
+
+    // Standalone detection
+    const isStandalone = () =>
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    const isIosSafari = () => {
+      const ua = navigator.userAgent || "";
+      const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+      return isIos && isSafari;
+    };
+
+    // Standard Chromium install prompt (beforeinstallprompt)
+    let deferredPrompt = null;
+    if (installBtn) {
+      if (!isStandalone() && isIosSafari()) {
+        installBtn.hidden = false;
+      }
+
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredPrompt = event;
+        if (!isStandalone()) installBtn.hidden = false;
+      });
+
+      installBtn.addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try {
+            const choice = await deferredPrompt.userChoice;
+            if (choice.outcome === "accepted") {
+              installBtn.hidden = true;
+            }
+          } catch {
+            // User dismissed or browser aborted prompt
+          }
+          deferredPrompt = null;
+        } else if (isIosSafari() && iosDialog && typeof iosDialog.showModal === "function") {
+          iosDialog.showModal();
+        }
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        installBtn.hidden = true;
+        showToast("F3N Studio instalado com sucesso!", { duration: 4500 });
+      });
+    }
+
+    iosDialogClose?.addEventListener("click", () => iosDialog?.close());
+    iosDialog?.addEventListener("click", (e) => {
+      if (e.target === iosDialog) iosDialog.close();
+    });
+
+    // Register Service Worker on http/https origins
+    const canUseSw =
+      "serviceWorker" in navigator &&
+      (window.location.protocol === "https:" ||
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1");
+
+    if (canUseSw) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("./sw.js", { scope: "./" })
+          .then((reg) => {
+            if (reg.waiting && navigator.serviceWorker.controller) {
+              showToast("Nova versão disponível.", {
+                actionLabel: "Atualizar",
+                duration: 0,
+                onAction: () => reg.waiting?.postMessage({ type: "SKIP_WAITING" }),
+              });
+            }
+            reg.addEventListener("updatefound", () => {
+              const worker = reg.installing;
+              if (!worker) return;
+              worker.addEventListener("statechange", () => {
+                if (worker.state === "installed" && navigator.serviceWorker.controller) {
+                  showToast("Nova versão do Studio disponível.", {
+                    actionLabel: "Atualizar",
+                    duration: 0,
+                    onAction: () => worker.postMessage({ type: "SKIP_WAITING" }),
+                  });
+                }
+              });
+            });
+          })
+          .catch(() => {
+            // SW registration failed (e.g. restricted context)
+          });
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (refreshing) return;
+          refreshing = true;
+          window.location.reload();
+        });
+      });
+    }
   }
 
   init();
