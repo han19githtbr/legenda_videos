@@ -1,0 +1,86 @@
+{
+  "page_name": "Francês com 3 Nativos",
+  "instagram_handle": "frances_com_tres_nativos",
+  "logo_path": "image.png",
+  "colors": {
+    "cream_bg": "#FAF8F4",
+    "navy": "#083656",
+    "red": "#D41722",
+    "white": "#FFFFFF",
+    "subtitle_bg": [8, 54, 86, 222],
+    "subtitle_fr": "#FFFFFF",
+    "subtitle_pt": "#FFE28A",
+    "pill_bg": "#FFFFFF",
+    "pill_border": "#DFDBD1",
+    "muted_text": "#4E6375"
+  },
+  "fonts": {
+    "bold": "C:/Windows/Fonts/segoeuib.ttf",
+    "regular": "C:/Windows/Fonts/segoeui.ttf",
+    "italic": "C:/Windows/Fonts/segoeuii.ttf",
+    "serif_bold": "C:/Windows/Fonts/georgiab.ttf"
+  },
+  "subtitles": {
+    "mode": "bilingual",
+    "show_accent_bar": true,
+    "show_corner_handle": false
+  },
+  "audio": {
+    "normalize": true,
+    "target_lufs": -16.0,
+    "highpass_hz": 80
+  },
+  "outro": {
+    "duration_sec": 4.8,
+    "transition_sec": 0.45,
+    "cta_pt": "Siga nossa página!",
+    "cta_fr": "Suivez-nous sur Instagram"
+  },
+  "presets": {
+    "stories_9x16": {
+      "label": "Stories / Reels (9:16)",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "fit_mode": "cover",
+      "subtitle_bottom_margin": 350,
+      "subtitle_max_width": 940,
+      "subtitle_font_fr": 46,
+      "subtitle_font_pt": 37,
+      "outro_safe_top": 320,
+      "outro_safe_bottom": 270,
+      "outro_logo_max_w": 420,
+      "outro_logo_max_h": 450
+    },
+    "feed_4x5": {
+      "label": "Feed Instagram / Facebook (4:5)",
+      "width": 1080,
+      "height": 1350,
+      "fps": 30,
+      "fit_mode": "blur_pad",
+      "subtitle_bottom_margin": 105,
+      "subtitle_max_width": 900,
+      "subtitle_font_fr": 42,
+      "subtitle_font_pt": 34,
+      "outro_safe_top": 90,
+      "outro_safe_bottom": 90,
+      "outro_logo_max_w": 360,
+      "outro_logo_max_h": 390
+    },
+    "feed_1x1": {
+      "label": "Feed Quadrado (1:1)",
+      "width": 1080,
+      "height": 1080,
+      "fps": 30,
+      "fit_mode": "blur_pad",
+      "subtitle_bottom_margin": 70,
+      "subtitle_max_width": 860,
+      "subtitle_font_fr": 38,
+      "subtitle_font_pt": 31,
+      "outro_safe_top": 60,
+      "outro_safe_bottom": 60,
+      "outro_logo_max_w": 290,
+      "outro_logo_max_h": 315
+    }
+  }
+}

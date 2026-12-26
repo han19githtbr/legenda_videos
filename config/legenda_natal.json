@@ -1,0 +1,82 @@
+{
+  "project_name": "natal",
+  "input_video": "WhatsApp Video 2026-12-23 at 05.02.12.mp4",
+  "subtitle_mode": "bilingual",
+  "trim_start": 0.0,
+  "trim_end": null,
+  "presets": ["stories_9x16", "feed_4x5"],
+  "segments": [
+    {
+      "start": 1.10,
+      "end": 4.35,
+      "fr": "Un joyeux Noël à tous les abonnés de ce canal",
+      "pt": "Um feliz Natal a todos os inscritos deste canal"
+    },
+    {
+      "start": 5.10,
+      "end": 7.35,
+      "fr": "et à ceux qui ne sont pas encore abonnés,",
+      "pt": "e a quem ainda não é inscrito,"
+    },
+    {
+      "start": 7.90,
+      "end": 11.55,
+      "fr": "ainsi qu'à tous ceux qui vous sont chers.",
+      "pt": "bem como a todos aqueles que vocês amam."
+    },
+    {
+      "start": 12.40,
+      "end": 15.15,
+      "fr": "Merci du fond du cœur pour votre présence.",
+      "pt": "Obrigado de coração pela presença de vocês."
+    },
+    {
+      "start": 15.55,
+      "end": 18.25,
+      "fr": "Que cette belle fête vous apporte",
+      "pt": "Que esta linda festa traga a vocês"
+    },
+    {
+      "start": 18.55,
+      "end": 20.80,
+      "fr": "joie, santé,",
+      "pt": "alegria, saúde,"
+    },
+    {
+      "start": 21.25,
+      "end": 23.55,
+      "fr": "douceur et paix.",
+      "pt": "doçura e paz."
+    },
+    {
+      "start": 23.70,
+      "end": 27.85,
+      "fr": "Et qu'elle soit remplie de beaux moments",
+      "pt": "E que ela seja cheia de bons momentos"
+    },
+    {
+      "start": 28.10,
+      "end": 31.25,
+      "fr": "et de merveilleux souvenirs.",
+      "pt": "e de lembranças maravilhosas."
+    },
+    {
+      "start": 31.70,
+      "end": 33.40,
+      "fr": "Joyeux Noël à vous !",
+      "pt": "Feliz Natal a vocês!"
+    },
+    {
+      "start": 34.15,
+      "end": 35.15,
+      "fr": "Merci !",
+      "pt": "Obrigado!"
+    },
+    {
+      "start": 35.35,
+      "end": 37.10,
+      "fr": "Bisous !",
+      "pt": "Beijos!"
+    }
+  ]
+}
