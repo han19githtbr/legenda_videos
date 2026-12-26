@@ -79,3 +79,10 @@ python scripts/render_video.py --config config/legenda_aula_01.json
 - **Logo mais nítida:** o arquivo `image.png` atual tem `116×127 px`. Se você tiver uma versão em alta resolução (ex.: `800×800 px` ou PNG transparente), basta substituir `image.png` e rodar novamente — a tela final ficará automaticamente mais nítida.
 - **Alterar o `@` ou textos da tela final:** edite `instagram_handle`, `cta_pt`, `cta_fr` ou `duration_sec` em `config/brand.json`.
 - **Selo discreto `@frances_com_tres_nativos` durante o vídeo:** altere `"show_corner_handle": true` em `config/brand.json`.
+
+## Uso na Web (Vercel)
+
+O repositório agora também inclui um **Studio web estático** (`index.html`, `styles.css`, `app.js` e `vercel.json`), pronto para deploy na Vercel sem etapa de build:
+
+- **Aba "Vídeos Prontos & Downloads":** player e download direto de `natal_stories_9x16.mp4`, `natal_feed_4x5.mp4` e arquivos `.srt`.
+- **Aba "Studio — Legendar Novo Vídeo":** envie qualquer vídeo e logo, edite legendas FR/PT (com importação/exportação `.srt` e `.json`), pré-visualize ao vivo a tela final animada em `9:16`, `4:5` ou `1:1`, e exporte o vídeo direto no navegador (MP4/WebM).
